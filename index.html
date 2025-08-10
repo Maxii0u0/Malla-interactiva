@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Malla de Psicología</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Estilos para la agenda y modal */
+    .agenda-container {
+      background: #f9f9f9;
+      padding: 1rem;
+      border-radius: 8px;
+      max-width: 600px;
+      margin: 2rem auto;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    #agenda {
+      margin-bottom: 1rem;
+    }
+
+    .agenda-item {
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 0.6rem 1rem;
+      margin-bottom: 0.5rem;
+      border-radius: 4px;
+      font-family: Arial, sans-serif;
+    }
+
+    .btn {
+      background-color: #2a5bd7;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #1e3fb8;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+      display: none;
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 10% auto;
+      padding: 1.5rem;
+      border: 1px solid #888;
+      width: 90%;
+      max-width: 400px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="time"] {
+      width: 100%;
+      padding: 0.4rem;
+      margin-top: 0.2rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    button[type="submit"] {
+      background-color: #2a5bd7;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #1e3fb8;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Malla Interactiva de Psicología</h1>
+  </header>
+
+  <main>
+    <section id="malla">
+      <h2>Materias por Año</h2>
+      <div class="years-container" id="yearsContainer"></div>
+    </section>
+
+    <section class="progreso-container">
+      <h2>Progreso</h2>
+      <div class="progreso-barra">
+        <div class="progreso-barra-inner" id="progresoBarra"></div>
+      </div>
+      <p id="progreso-texto">0% completado</p>
+    </section>
+
+    <section class="agenda-container">
+      <h2>Agenda de Exámenes</h2>
+      <div id="agenda"></div>
+      <button class="btn" id="btnAbrirFormulario">Añadir examen</button>
+
+      <!-- Modal para añadir examen -->
+      <div id="modalFormulario" class="modal">
+        <div class="modal-content">
+          <span class="close" id="cerrarModal">&times;</span>
+          <h3>Agregar nuevo examen</h3>
+          <form id="formAgregarExamen">
+            <label for="inputMateria">Materia:</label>
+            <input type="text" id="inputMateria" required />
+
+            <label for="inputFecha">Fecha:</label>
+            <input type="date" id="inputFecha" required />
+
+            <label for="inputHora">Hora:</label>
+            <input type="time" id="inputHora" required />
+
+            <button type="submit">Guardar examen</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

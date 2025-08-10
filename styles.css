@@ -1,0 +1,267 @@
+/* Estilo general */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f6fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #3f51b5;
+  color: white;
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+main {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+h2 {
+  border-left: 5px solid #3f51b5;
+  padding-left: 0.6rem;
+  color: #3f51b5;
+  margin-top: 2rem;
+}
+
+.years-container {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 1.5rem;
+  padding-bottom: 1rem;
+}
+
+.year-column {
+  flex: 0 0 auto;
+  min-width: 200px;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.year-column h3 {
+  text-align: center;
+  color: #3f51b5;
+  margin-bottom: 1rem;
+}
+
+.materia {
+  background-color: #e3e8ff;
+  padding: 0.6rem;
+  margin-bottom: 0.8rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 0.95rem;
+  position: relative;
+}
+
+.materia:hover {
+  background-color: #cfd8ff;
+}
+
+.materia.aprobada {
+  background-color: #c8e6c9;
+  text-decoration: line-through;
+}
+
+.materia.bloqueada {
+  background-color: #f0f0f0;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.progreso-container {
+  margin-top: 2rem;
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.progreso-barra {
+  height: 25px;
+  background-color: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.progreso-barra-inner {
+  height: 100%;
+  width: 0;
+  background-color: #4caf50;
+  transition: width 0.4s ease-in-out;
+}
+
+#progreso-texto {
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+.agenda-container {
+  margin-top: 2rem;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+.agenda-item {
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-left: 5px solid #3f51b5;
+  background-color: #f9f9f9;
+  border-radius: 0.5rem;
+}
+
+.agenda-item input[type="text"],
+.agenda-item input[type="date"] {
+  border: 1px solid #ccc;
+  border-radius: 0.4rem;
+  padding: 0.4rem;
+  margin-right: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.agenda-item label {
+  font-weight: bold;
+  margin-right: 0.5rem;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #3f51b5;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  margin-top: 1rem;
+}
+
+.btn:hover {
+  background-color: #303f9f;
+}
+
+@media screen and (max-width: 768px) {
+  .years-container {
+    flex-direction: column;
+    overflow-x: unset;
+  }
+
+  .year-column {
+    width: 100%;
+  }
+}
+
+form#formAddMateria label {
+  margin-right: 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+form#formAddMateria input[type="text"],
+form#formAddMateria select {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+}
+
+form#formAddMateria button {
+  background-color: #3f51b5;
+  color: white;
+  border: none;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+form#formAddMateria button:hover {
+  background-color: #2c3e9f;
+}
+
+.agenda-container {
+  background: #f9f9f9;
+  padding: 1rem;
+  border-radius: 8px;
+  max-width: 500px;
+  margin: 1rem auto;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+}
+
+#agenda {
+  margin-bottom: 1rem;
+}
+
+.agenda-item {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 4px;
+  font-family: Arial, sans-serif;
+}
+
+/* Botón */
+.btn {
+  background-color: #2a5bd7;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background-color: #1e3fb8;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 1.5rem;
+  border: 1px solid #888;
+  width: 90%;
+  max-width: 400px;
+  border-radius: 8px;
+  position: relative;
+}
+
+.close {
+  color: #aaa;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+}
